@@ -125,6 +125,8 @@ def get_rshim_output(rshim_path):
     # add in the rshim slot for later use
     lines.append("RSHIM_SLOT       {}".format(rshim_path))
     dev_name_line = get_first_result(lines, 'DEV_NAME')
+    if dev_name_line is None:
+        raise CommandError("DEV_NAME not found in rshim output for {}".format(rshim_path))
     full_dev_name = shlex.split(dev_name_line)[1]
     return full_dev_name, lines
 
