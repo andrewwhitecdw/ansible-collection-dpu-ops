@@ -247,6 +247,17 @@ Configurations:                              Next Boot
 
 
     @patch('bf2_facts.execute')
+    @patch('subprocess.call')
+    def test_get_rshim_output_no_dev_name(self, call, mock_execute):
+        """Verify get_rshim_output raises CommandError when DEV_NAME is missing."""
+        example = """DISPLAY_LEVEL   1 (0:basic, 1:advanced, 2:log)
+BOOT_MODE       1 (0:rshim, 1:emmc, 2:emmc-boot-swap)
+"""
+        mock_execute.return_value = example
+        with self.assertRaises(bf2_facts.CommandError):
+            bf2_facts.get_rshim_output('/dev/rshim99')
+
+    @patch('bf2_facts.execute')
     def test_no_vpd(self, mock_execute):
         example = """e2:00.0 Ethernet controller: Mellanox Technologies MT42822 BlueField-2 integrated ConnectX-6 Dx network controller (rev 01)
         Subsystem: Mellanox Technologies MT42822 BlueField-2 integrated ConnectX-6 Dx network controller
