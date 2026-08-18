@@ -86,6 +86,8 @@ class ActionModule(ActionBase):
         current_try = 0
 
         image_lines = self._low_level_execute_command("ls --color=none -t /tmp/images/")['stdout_lines']
+        if not image_lines:
+            raise FailedActivationException("No image file is present in /tmp/images")
         if len(image_lines) > 1:
             raise FailedActivationException("More than one file is present in /tmp/images")
         image_name = image_lines[0]
